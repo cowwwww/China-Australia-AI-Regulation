@@ -1,0 +1,33 @@
+name: Official source review
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: official-source-monitor
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m unittest discover -s tools -v
+      - uses: actions/cache/restore@v4
+        with:
+          path: .baseline
+          key: source-v1-${{ github.run_id }}
+          restore-keys: source-v1-
+      - name: Check official sources
+        run: python tools/watch.py --state .baseline > report.json
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('.baseline/*.sha256') != ''
+        with:
+          path: .baseline
+          key: source-v1-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-review
+          path: report.json
+      - if: always()
+        run: cat report.json >> "$GITHUB_STEP_SUMMARY"
