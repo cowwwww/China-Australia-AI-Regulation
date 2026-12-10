@@ -1,3 +1,4 @@
+import {buildIndex} from "./search.mjs";
 const el = id => document.getElementById(id);
 const node = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
 const link = (text, href) => Object.assign(node("a", text), {href});
@@ -10,17 +11,15 @@ async function start() {
   const [records, sources] = await Promise.all([read("requirements"),read("sources")]);
   const topics = [...new Set(records.map(row => row.topic))];
   for (const topic of topics) el("topic").add(new Option(topic,topic));
+  const search = buildIndex(records, sources);
+  for (const kind of new Set(records.map(row => row.kind))) el("kind").add(new Option(kind,kind));
   function render() {
-    const terms = el("query").value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const rows = records.filter(row => {
-      const source = sources.find(s => s.id === row.source);
-      const text = Object.values(row).concat(source.publisher,source.title).join(" ").toLowerCase();
-      return terms.every(term => text.includes(term)) && (!el("topic").value || row.topic === el("topic").value)
-        && (!el("kind").value || row.kind === el("kind").value);
-    });
+    const rows = search(el("query").value).filter(row =>
+      (!el("topic").value || row.topic === el("topic").value) &&
+      (!el("kind").value || row.kind === el("kind").value));
     el("results").replaceChildren();
     el("count").textContent = rows.length ? "匹配 "+rows.length+" 条记录" : "没有匹配条目。试试减少关键词或调整筛选条件。";
-    for (const topic of topics.filter(t=>rows.some(r=>r.topic===t))) {
+    for (const topic of new Set(rows.map(row=>row.topic))) {
       const section = document.createElement("section"), grid = document.createElement("div");
       grid.className="grid"; section.append(node("h2",topic),grid);
       for (const [code,label] of [["CN","中国大陆"],["AU","澳大利亚"]]) {

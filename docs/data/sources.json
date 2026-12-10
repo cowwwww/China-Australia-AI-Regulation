@@ -78,5 +78,17 @@
       "APP 1.7",
       "APP 1.8"
     ]
+  },
+  {
+    "id": "app8-guide",
+    "title": "Chapter 8 · Cross-border disclosure",
+    "publisher": "Office of the Australian Information Commissioner",
+    "url": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-8-app-8-cross-border-disclosure-of-personal-information",
+    "anchor": "overseas contractor",
+    "markers": [
+      "effective control",
+      "expressly informs"
+    ],
+    "legislation": "https://www.legislation.gov.au/C2004A03712/latest/text"
   }
 ]

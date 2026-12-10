@@ -167,5 +167,70 @@
     "kind": "法定义务",
     "keywords": "automated decision-making transparency ADM explainability 自动化决策",
     "reviewed": "2026-12-10"
+  },
+  {
+    "id": "CN-08",
+    "jurisdiction": "CN",
+    "topic": "跨境数据",
+    "title": "境外数据入境处理后再次出境",
+    "scope": "在境外收集和产生个人信息，传入中国大陆处理，再向境外提供。",
+    "requirement": "核查处理过程中是否引入境内个人信息或重要数据。两者均未引入时，第4条免除安全评估申报、标准合同和认证这三项手续；仍需分别审查其他适用义务。",
+    "source": "exports",
+    "pinpoint": "第4条",
+    "kind": "程序豁免",
+    "keywords": "offshore processing re-export 数据出境 境外回传",
+    "reviewed": "2026-12-10"
+  },
+  {
+    "id": "CN-09",
+    "jurisdiction": "CN",
+    "topic": "跨境数据",
+    "title": "小规模非敏感个人信息出境",
+    "scope": "非关键信息基础设施运营者，自当年1月1日起累计向境外提供不满10万人的非敏感个人信息，且不涉及重要数据。",
+    "requirement": "符合第5条第1款第4项时，可免三项出境手续。达到10万人时重新核对第7、8条及其他例外；敏感个人信息另行核查。",
+    "source": "exports",
+    "pinpoint": "第5条第1款第4项及第2款",
+    "kind": "程序豁免",
+    "keywords": "small volume threshold export 数据出境 10万人",
+    "reviewed": "2026-12-10"
+  },
+  {
+    "id": "CN-10",
+    "jurisdiction": "CN",
+    "topic": "跨境数据",
+    "title": "个人合同履行所必需的跨境传输",
+    "scope": "个人是拟订立或履行合同的一方，确需向境外提供相关个人信息，且该信息不含重要数据。",
+    "requirement": "可免三项出境手续。业务核查时应区分完成交易所需字段与额外收集的训练数据，并分别记录其目的与必要性。",
+    "source": "exports",
+    "pinpoint": "第5条第1款第1项及第2款",
+    "kind": "程序豁免",
+    "keywords": "contract necessity transfer 数据出境",
+    "reviewed": "2026-12-10"
+  },
+  {
+    "id": "AU-07",
+    "jurisdiction": "AU",
+    "topic": "跨境数据",
+    "title": "海外云存储是否构成披露",
+    "scope": "APP entity 将个人信息交给境外服务商，仅委托存储和访问服务。",
+    "requirement": "OAIC 指出，在有限情形下，若实体仍有效控制后续处理，可能属于自身使用。核对用途限制、分包商约束，以及读取、更改、取回和删除数据的实际能力。若供应商可自行用于训练，应重新判断。",
+    "source": "app8-guide",
+    "pinpoint": "APP 8 指南 ¶8.14",
+    "kind": "监管解释",
+    "keywords": "cloud storage effective control 海外云存储 跨境 云服务",
+    "reviewed": "2026-12-10"
+  },
+  {
+    "id": "AU-08",
+    "jurisdiction": "AU",
+    "topic": "跨境数据",
+    "title": "依赖个人同意时须先明确告知",
+    "scope": "APP entity 拟依 APP 8.2(b) 向境外接收方披露个人信息。",
+    "requirement": "须明确告知个人：如果同意该披露，APP 8.1 将不适用；随后取得有效同意。核对告知时点、用途与接收方范围。",
+    "source": "app8-guide",
+    "pinpoint": "APP 8.2(b)；指南 ¶8.31–8.37",
+    "kind": "法定例外",
+    "keywords": "informed consent overseas disclosure 告知同意",
+    "reviewed": "2026-12-10"
   }
 ]

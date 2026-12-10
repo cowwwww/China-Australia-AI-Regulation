@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {buildIndex} from "../docs/search.mjs";
+const load = name => JSON.parse(readFileSync(new URL("../docs/data/"+name+".json",import.meta.url)));
+const records = load("requirements"), search = buildIndex(records, load("sources"));
+assert.deepEqual(search(""),records);
+assert.equal(search("海外云存储")[0].id,"AU-07");
+assert.equal(search("ＣＮ－０９")[0].id,"CN-09");
+assert.equal(search("informed consent")[0].id,"AU-08");
+assert.deepEqual(search("unknown-example-query"),[]);
+const fixture = [{id:"a",source:"s",title:"cloud data info"},{id:"b",source:"s",title:"cloud cloud data"}];
+assert.equal(buildIndex(fixture,[{id:"s",title:"",publisher:""}])("cloud")[0].id,"b");
