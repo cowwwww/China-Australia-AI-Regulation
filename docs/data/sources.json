@@ -55,5 +55,28 @@
       "eSafety can direct an online or electronic service or platform to remove it"
     ],
     "legislation": "https://www.legislation.gov.au/C2021A00076/latest/text"
+  },
+  {
+    "id": "labels",
+    "publisher": "国家网信办等四部门",
+    "title": "人工智能生成合成内容标识办法",
+    "url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+    "anchor": "隐式标识",
+    "markers": [
+      "文件元数据",
+      "服务提供者名称或者编码"
+    ]
+  },
+  {
+    "id": "adm",
+    "publisher": "Office of the Australian Information Commissioner",
+    "title": "APP guidelines · Chapter 1",
+    "url": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information",
+    "legislation": "https://www.legislation.gov.au/C2004A03712/latest/text",
+    "anchor": "10 December 2026",
+    "markers": [
+      "APP 1.7",
+      "APP 1.8"
+    ]
   }
 ]

@@ -128,5 +128,44 @@
     "kind": "法定义务",
     "keywords": "privacy retention deletion de-identification",
     "reviewed": "2026-12-10"
+  },
+  {
+    "id": "CN-06",
+    "jurisdiction": "CN",
+    "topic": "透明度披露",
+    "title": "按媒介添加可感知的生成内容标识",
+    "scope": "提供生成合成服务，且属于深度合成管理规定第17条第1款的情形。",
+    "requirement": "按照文本、音频、图片、视频或虚拟场景的具体规则标明生成合成性质。还须核对标识办法第9条的特定请求情形及相应条件。",
+    "source": "labels",
+    "pinpoint": "第4条、第9条；2025-09-01 起施行",
+    "kind": "法定义务",
+    "keywords": "labelling labeling disclosure watermark AI生成 标识",
+    "reviewed": "2026-12-10"
+  },
+  {
+    "id": "CN-07",
+    "jurisdiction": "CN",
+    "topic": "透明度披露",
+    "title": "在文件元数据中写入隐式标识",
+    "scope": "服务提供者依深度合成管理规定第16条处理生成合成内容文件。",
+    "requirement": "在文件元数据记录生成合成属性、提供者名称或编码、内容编号等要素，供传播环节识别来源。",
+    "source": "labels",
+    "pinpoint": "第5条；2025-09-01 起施行",
+    "kind": "法定义务",
+    "keywords": "metadata provenance watermark implicit label 水印",
+    "reviewed": "2026-12-10"
+  },
+  {
+    "id": "AU-06",
+    "jurisdiction": "AU",
+    "topic": "透明度披露",
+    "title": "在隐私政策披露特定自动化决策用途",
+    "scope": "APP entity 安排计算机程序使用个人信息作出决定，或参与与决定有直接且实质关联的工作；该决定可被合理预期会显著影响个人权利或利益。",
+    "requirement": "在隐私政策中说明所用个人信息的类别，以及程序作出、或实质且直接参与作出的决定类别。该透明度义务针对决策过程。",
+    "source": "adm",
+    "pinpoint": "Privacy Act 1988, Schedule 1, APP 1.7–1.9；2026-12-10 起施行",
+    "kind": "法定义务",
+    "keywords": "automated decision-making transparency ADM explainability 自动化决策",
+    "reviewed": "2026-12-10"
   }
 ]
